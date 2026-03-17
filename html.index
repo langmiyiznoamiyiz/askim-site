@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barıştık mı?</title>
+
+<style>
+/* Genel stil ve mavi-beyaz degrade arka plan */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #d0e7ff 0%, #f0f8ff 50%, #e6f2ff 100%);
+  position: relative;
+  text-align: center;
+}
+
+/* Arka planda kayan beyaz kalpler */
+.background-heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.2;
+  animation: float linear infinite;
+  color: #ffffff;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+  50% { opacity: 0.4; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0.2; }
+}
+
+/* Soru kutusu */
+.container {
+  background: rgba(255,255,255,0.85);
+  padding: 50px;
+  border-radius: 40px;
+  box-shadow: 0 15px 40px rgba(173,216,230,0.4);
+  position: relative;
+  z-index: 2;
+}
+
+/* Başlık */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #007acc;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 4px rgba(173,216,230,0.3);
+}
+
+/* Butonlar */
+button {
+  padding: 15px 40px;
+  margin: 10px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#yes {
+  background: linear-gradient(135deg, #4da6ff 0%, #005c99 100%);
+  color: white;
+  box-shadow: 0 8px 25px rgba(77,166,255,0.4);
+}
+
+#yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 35px rgba(77,166,255,0.6);
+}
+
+#no {
+  background: linear-gradient(135deg, #cce5ff 0%, #99ccff 100%);
+  color: #005c99;
+  box-shadow: 0 6px 20px rgba(173,216,230,0.3);
+}
+
+/* Konfeti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+  pointer-events: none;
+  opacity: 0.9;
+  border-radius: 50%;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { top: 0; transform: rotate(0deg); opacity: 1; }
+  100% { top: 100vh; transform: rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<div class="container" id="main">
+  <h1>Barıştık mı?</h1>
+  <button id="yes">Evet</button>
+  <button id="no">Hayır</button>
+</div>
+
+<div id="confetti"></div>
+
+<script>
+// Arka planda sürekli beyaz kalpler
+const background = document.getElementById('background');
+for(let i=0;i<30;i++){
+  const heart = document.createElement('div');
+  heart.className = 'background-heart';
+  heart.innerHTML = '💖';
+  heart.style.left = Math.random()*100 + "%";
+  heart.style.fontSize = (10 + Math.random()*30) + "px";
+  heart.style.animationDuration = (5 + Math.random()*10) + "s";
+  heart.style.animationDelay = Math.random()*5 + "s";
+  background.appendChild(heart);
+}
+
+// Hayır butonu küçülüp kayıyor
+let noScale = 1;
+document.getElementById("no").onclick = function() {
+  noScale -= 0.15;
+  if(noScale < 0.3) noScale = 0.3;
+  this.style.transform = "scale("+noScale+")";
+  this.style.position = "relative";
+  this.style.left = (Math.random()*100 - 50) + "px";
+  this.style.top = (Math.random()*100 - 50) + "px";
+};
+
+// Evet butonu basınca konfeti patlıyor ve mesaj
+document.getElementById("yes").onclick = function() {
+  document.getElementById("main").innerHTML = "<h1>Seni çooook seviyorumm Eloosum 💖</h1>";
+  const confettiContainer = document.getElementById("confetti");
+  for(let i=0;i<50;i++){
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random()*100 + "%";
+    conf.style.backgroundColor = ['#ffffff','#cce5ff','#99ccff'][Math.floor(Math.random()*3)];
+    conf.style.width = (5 + Math.random()*10) + "px";
+    conf.style.height = conf.style.width;
+    conf.style.animationDuration = (2 + Math.random()*3) + "s";
+    conf.style.animationDelay = Math.random() + "s";
+    confettiContainer.appendChild(conf);
+  }
+};
+</script>
+
+</body>
+</html>
